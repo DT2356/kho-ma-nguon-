@@ -1,153 +1,79 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>F.R.I.D.A.Y. Holo-Desk v4.2</title>
+  <title>F.R.I.D.A.Y. Gemini</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: monospace; }
-    body { background: #040812; color: #00f3ff; overflow: hidden; height: 100vh; }
-    canvas { position: fixed; inset: 0; z-index: 1; }
-    video { position: fixed; top: 12px; right: 12px; width: 92px; height: 68px; border: 1px solid #00f3ff; border-radius: 6px; object-fit: cover; transform: scaleX(-1); z-index: 10; background: #000; }
-    #hud { position: fixed; top: 12px; left: 12px; z-index: 10; max-width: 65%; }
-    button { background: #00f3ff; color: #000; border: none; border-radius: 15px; padding: 8px 14px; font-weight: bold; cursor: pointer; }
-    #chat { position: fixed; top: 72px; left: 12px; right: 12px; max-height: 24vh; overflow-y: auto; z-index: 10; display: flex; flex-direction: column; gap: 5px; }
-    .m { padding: 6px 9px; border-radius: 6px; font-size: 13px; background: rgba(0,25,50,0.8); border-left: 2px solid #00f3ff; color: #fff; }
-    .u { border-left: none; border-right: 2px solid #70ff94; color: #9effc0; text-align: right; }
-    #bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 420px; z-index: 20; display: flex; flex-direction: column; gap: 7px; }
-    .row { display: flex; gap: 6px; overflow-x: auto; }
-    .ch { background: rgba(0,243,255,0.12); color: #00f3ff; border: 1px solid #00f3ff; padding: 5px 10px; font-size: 11px; white-space: nowrap; }
-    input { flex: 1; padding: 10px 14px; background: rgba(0,243,255,0.1); border: 1px solid #00f3ff; border-radius: 20px; color: #fff; outline: none; }
-    #md { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 85%; max-width: 320px; background: #071124; border: 1.5px solid #00f3ff; border-radius: 10px; padding: 16px; z-index: 99; }
-    @media (min-width: 700px) and (orientation: landscape) {
-      video { top: auto; bottom: 20px; left: 20px; right: auto; width: 140px; height: 105px; }
-      #chat { top: 20px; right: 20px; left: auto; width: 42%; max-height: 60vh; background: rgba(5,15,30,0.6); padding: 10px; border: 1px solid rgba(0,243,255,0.3); border-radius: 10px; }
-      #bar { bottom: 20px; right: 20px; left: auto; transform: none; width: 42%; max-width: none; }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+    body{background:#040812;color:#00f3ff;overflow:hidden;height:100vh}
+    canvas{position:fixed;inset:0;z-index:1}
+    video{position:fixed;top:12px;right:12px;width:90px;height:68px;border:1px solid #00f3ff;border-radius:6px;object-fit:cover;transform:scaleX(-1);z-index:10;background:#000}
+    #hud{position:fixed;top:12px;left:12px;z-index:10;max-width:65%}
+    button{background:#00f3ff;color:#000;border:none;border-radius:14px;padding:8px 14px;font-weight:bold;cursor:pointer}
+    #chat{position:fixed;top:68px;left:12px;right:12px;max-height:24vh;overflow-y:auto;z-index:10;display:flex;flex-direction:column;gap:5px}
+    .m{padding:6px 9px;border-radius:6px;font-size:13px;background:rgba(0,25,50,.85);border-left:2px solid #00f3ff;color:#fff}
+    .u{border:none;border-right:2px solid #70ff94;color:#9effc0;text-align:right}
+    #bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:92%;max-width:420px;z-index:20;display:flex;flex-direction:column;gap:7px}
+    .row{display:flex;gap:6px;overflow-x:auto}
+    .ch{background:rgba(0,243,255,.12);color:#00f3ff;border:1px solid #00f3ff;padding:5px 10px;font-size:11px;white-space:nowrap}
+    input{flex:1;padding:10px 14px;background:rgba(0,243,255,.1);border:1px solid #00f3ff;border-radius:20px;color:#fff;outline:none}
+    #md{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:85%;max-width:320px;background:#071124;border:1.5px solid #00f3ff;border-radius:10px;padding:16px;z-index:99}
+    @media(min-width:700px)and(orientation:landscape){
+      video{top:auto;bottom:20px;left:20px;right:auto;width:140px;height:105px}
+      #chat{top:20px;right:20px;left:auto;width:42%;max-height:60vh;background:rgba(5,15,30,.6);padding:10px;border:1px solid rgba(0,243,255,.3);border-radius:10px}
+      #bar{bottom:20px;right:20px;left:auto;transform:none;width:42%;max-width:none}
     }
   </style>
 </head>
 <body>
   <canvas id="c"></canvas><video id="v" autoplay playsinline muted></video>
-  <div id="hud">
-    <div><b>F.R.I.D.A.Y. HOLO</b> <button id="bApi" style="padding:2px 7px;border-radius:4px">API</button></div>
-    <div id="st" style="font-size:12px;color:#70ff94;margin-top:4px">Gemini Core: Sẵn sàng</div>
-  </div>
+  <div id="hud"><div><b>F.R.I.D.A.Y.</b> <button id="bApi" style="padding:2px 7px;border-radius:4px">API</button></div><div id="st" style="font-size:12px;color:#70ff94;margin-top:4px">Gemini Sẵn sàng</div></div>
   <div id="chat"></div>
-  <div id="md">
-    <div>Nhập Gemini API Key (AIzaSy...)</div>
-    <input type="password" id="kIn" style="width:100%;margin:10px 0" placeholder="AIzaSy...">
-    <button id="sKey" style="width:100%">Lưu & Kích hoạt</button>
-  </div>
+  <div id="md"><div>Gemini API Key (AIzaSy...)</div><input type="password" id="kIn" style="width:100%;margin:10px 0" placeholder="AIzaSy..."><button id="sKey" style="width:100%">Lưu</button></div>
   <div id="bar">
-    <div class="row">
-      <button class="ch" onclick="ask('Bật chế độ chiến đấu')">🔴 Chiến đấu</button>
-      <button class="ch" onclick="ask('Trở về bình thường')">🔵 Tiêu chuẩn</button>
-      <button class="ch" onclick="ask('Mở YouTube tìm nhạc code')">▶️ Nhạc Code</button>
-      <button class="ch" onclick="ask('Mấy giờ rồi')">🕒 Giờ</button>
-    </div>
-    <button id="mic" style="background:rgba(0,243,255,0.15);color:#00f3ff;border:1.5px solid #00f3ff">🎙️ Ra lệnh giọng nói</button>
+    <div class="row"><button class="ch" onclick="ask('Bật chế độ chiến đấu')">🔴 Chiến đấu</button><button class="ch" onclick="ask('Trở về bình thường')">🔵 Tiêu chuẩn</button><button class="ch" onclick="ask('Mở YouTube tìm nhạc code')">▶️ Nhạc Code</button></div>
+    <button id="mic" style="background:rgba(0,243,255,.15);color:#00f3ff;border:1.5px solid #00f3ff">🎙️ Ra lệnh giọng nói</button>
     <div class="row"><input id="cmd" placeholder="Nhập lệnh cho F.R.I.D.A.Y..."><button id="send">Gửi</button></div>
   </div>
   <script>
-    const c = document.getElementById('c'), ctx = c.getContext('2d');
-    const rs = () => { c.width = innerWidth; c.height = innerHeight; }; onresize = rs; rs();
-    let rx = 0, ry = 0, trx = 0, try_ = 0, sc = 1, tsc = 1, col = '#00f3ff', talk = 0;
-    const pts = Array.from({length: 160}, (_, i) => {
-      const p = Math.acos(-1 + 2 * i / 160), t = Math.sqrt(160 * Math.PI) * p;
-      return [Math.cos(t) * Math.sin(p), Math.sin(t) * Math.sin(p), Math.cos(p)];
-    });
-    (function loop() {
-      ctx.fillStyle = 'rgba(4,8,18,0.35)'; ctx.fillRect(0, 0, c.width, c.height);
-      rx += (trx - rx) * .12; ry += (try_ - ry) * .12 + .012;
-      sc += (tsc + (talk ? Math.sin(Date.now() * .025) * .08 : 0) - sc) * .15;
-      const wide = c.width >= 700 && c.width > c.height;
-      const cx = wide ? c.width * .28 : c.width / 2, cy = wide ? c.height * .5 : c.height * .52;
-      const r = Math.min(c.width, c.height) * (wide ? .26 : .25) * sc;
-      ctx.fillStyle = ctx.strokeStyle = col;
-      ctx.beginPath(); ctx.arc(cx, cy, r * 1.25, 0, 6.28); ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx, cy, r * 1.42, ry, ry + 3.8); ctx.stroke();
-      pts.forEach(([x, y, z]) => {
-        let x1 = x * Math.cos(ry) - z * Math.sin(ry), z1 = z * Math.cos(ry) + x * Math.sin(ry);
-        let y2 = y * Math.cos(rx) - z1 * Math.sin(rx), z2 = z1 * Math.cos(rx) + y * Math.sin(rx), k = 3 / (3 - z2);
-        ctx.beginPath(); ctx.arc(cx + x1 * r * k, cy + y2 * r * k, Math.max(1.5, 2.6 * k), 0, 6.28); ctx.fill();
-      });
-      requestAnimationFrame(loop);
+    const c=document.getElementById('c'),x=c.getContext('2d'),rs=()=>{c.width=innerWidth;c.height=innerHeight};onresize=rs;rs();
+    let rx=0,ry=0,tx=0,ty=0,sc=1,ts=1,cl='#00f3ff',tk=0;
+    const pts=Array.from({length:150},(_,i)=>{const p=Math.acos(-1+2*i/150),t=Math.sqrt(150*Math.PI)*p;return[Math.cos(t)*Math.sin(p),Math.sin(t)*Math.sin(p),Math.cos(p)]});
+    (function lp(){
+      x.fillStyle='rgba(4,8,18,.35)';x.fillRect(0,0,c.width,c.height);rx+=(tx-rx)*.12;ry+=(ty-ry)*.12+.012;sc+=(ts+(tk?Math.sin(Date.now()*.025)*.08:0)-sc)*.15;
+      const w=c.width>=700&&c.width>c.height,cx=w?c.width*.28:c.width/2,cy=w?c.height*.5:c.height*.52,r=Math.min(c.width,c.height)*(w?.26:.25)*sc;
+      x.fillStyle=x.strokeStyle=cl;x.beginPath();x.arc(cx,cy,r*1.25,0,6.28);x.stroke();x.beginPath();x.arc(cx,cy,r*1.42,ry,ry+3.8);x.stroke();
+      pts.forEach(([a,b,d])=>{let a1=a*Math.cos(ry)-d*Math.sin(ry),d1=d*Math.cos(ry)+a*Math.sin(ry),b2=b*Math.cos(rx)-d1*Math.sin(rx),d2=d1*Math.cos(rx)+b*Math.sin(rx),k=3/(3-d2);x.beginPath();x.arc(cx+a1*r*k,cy+b2*r*k,Math.max(1.5,2.5*k),0,6.28);x.fill()});
+      requestAnimationFrame(lp);
     })();
-
-    const st = document.getElementById('st'), ch = document.getElementById('chat'), md = document.getElementById('md');
-    let key = localStorage.getItem('f_gemini_key') || '';
-    document.getElementById('kIn').value = key; if (!key) md.style.display = 'block';
-    document.getElementById('bApi').onclick = () => md.style.display = md.style.display === 'block' ? 'none' : 'block';
-    document.getElementById('sKey').onclick = () => {
-      key = document.getElementById('kIn').value.trim(); localStorage.setItem('f_gemini_key', key);
-      md.style.display = 'none'; col = '#00f3ff'; speak("Đã kết nối Gemini AI thưa ngài.");
-    };
-
-    function add(t, u) {
-      const d = document.createElement('div'); d.className = 'm' + (u ? ' u' : '');
-      d.innerText = (u ? 'Ngài: ' : 'F.R.I.D.A.Y.: ') + t; ch.appendChild(d); ch.scrollTop = ch.scrollHeight;
+    const st=document.getElementById('st'),ch=document.getElementById('chat'),md=document.getElementById('md');
+    let k=localStorage.getItem('f_gkey')||'';document.getElementById('kIn').value=k;if(!k)md.style.display='block';
+    document.getElementById('bApi').onclick=()=>md.style.display=md.style.display==='block'?'none':'block';
+    document.getElementById('sKey').onclick=()=>{k=document.getElementById('kIn').value.trim();localStorage.setItem('f_gkey',k);md.style.display='none';cl='#00f3ff';sp("Đã kết nối Gemini thưa ngài.")};
+    function add(t,u){const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerText=(u?'Ngài: ':'F.R.I.D.A.Y.: ')+t;ch.appendChild(d);ch.scrollTop=ch.scrollHeight}
+    function sp(t){add(t,0);if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.onstart=()=>tk=1;u.onend=u.onerror=()=>tk=0;speechSynthesis.speak(u)}}
+    const v=document.getElementById('v'),mc=document.createElement('canvas'),mx=mc.getContext('2d',{willReadFrequently:true});mc.width=64;mc.height=48;let pv=null;
+    navigator.mediaDevices?.getUserMedia({video:{facingMode:'user'}}).then(s=>{v.srcObject=s;setInterval(()=>{if(v.readyState===4){mx.drawImage(v,0,0,64,48);const cur=mx.getImageData(0,0,64,48).data;if(pv){let sx=0,sy=0,n=0;for(let i=0;i<cur.length;i+=4)if(Math.abs(cur[i]-pv[i])>35){sx+=64-(i/4)%64;sy+=Math.floor((i/4)/64);n++}if(n>25){ty=(sx/n/64-.5)*8;tx=(sy/n/48-.5)*6;ts=n>450?1.3:1.05}else ts=1}pv=new Uint8ClampedArray(cur)}},60)}).catch(()=>{});
+    async function ask(q){
+      if(!q.trim())return;add(q,1);if(!k){md.style.display='block';return}
+      st.innerText="Đang xử lý...";cl='#ffaa00';
+      const sys=`Bạn là F.R.I.D.A.Y., trả lời ngắn gọn, gọi người dùng là "ngài". Chỉ trả về JSON: {"reply":"câu trả lời","action":"youtube|google|maps|zalo|call|combat|normal|none","target":"từ khóa hoặc số"}`;
+      try{
+        let r=await fetch(`https://googleapis.com{k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys+"\nLệnh: "+q}]}]})});
+        if(!r.ok)r=await fetch(`https://googleapis.com{k}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:sys+"\nLệnh: "+q}]}]})});
+        const d=await r.json();if(d.error)throw new Error(d.error.message);
+        const o=JSON.parse(d.candidates.at(0).content.parts.at(0).text.match(/\{[\s\S]*\}/).at(0));
+        cl=o.action==='combat'?'#ff3366':'#00f3ff';st.innerText="Hoàn tất";sp(o.reply);
+        setTimeout(()=>{const t=encodeURIComponent(o.target||'');if(o.action==='youtube')open(`https://youtube.com{t}`,'_blank');if(o.action==='google')open(`https://google.com{t}`,'_blank');if(o.action==='maps')open(`https://google.com{t}`,'_blank');if(o.action==='zalo')location.href='https://zalo.me';if(o.action==='call')location.href=`tel:${o.target}`;if(o.action==='combat'){cl='#ff3366';ts=1.3}if(o.action==='normal'){cl='#00f3ff';ts=1}},800);
+      }catch(e){cl='#ff3366';st.innerText="Lỗi: "+e.message;sp("Lỗi kết nối thưa ngài.")}
     }
-    function speak(t) {
-      add(t, 0);
-      if ('speechSynthesis' in window) {
-        speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'vi-VN';
-        u.onstart = () => talk = 1; u.onend = u.onerror = () => talk = 0; speechSynthesis.speak(u);
-      }
-    }
-
-    const v = document.getElementById('v'), mc = document.createElement('canvas'), mx = mc.getContext('2d', {willReadFrequently: true});
-    mc.width = 64; mc.height = 48; let prev = null;
-    navigator.mediaDevices?.getUserMedia({video: {facingMode: 'user'}}).then(s => {
-      v.srcObject = s;
-      setInterval(() => {
-        if (v.readyState === 4) {
-          mx.drawImage(v, 0, 0, 64, 48); const cur = mx.getImageData(0, 0, 64, 48).data;
-          if (prev) {
-            let sx = 0, sy = 0, n = 0;
-            for (let i = 0; i < cur.length; i += 4) if (Math.abs(cur[i] - prev[i]) > 35) { sx += 64 - (i / 4) % 64; sy += Math.floor((i / 4) / 64); n++; }
-            if (n > 25) { try_ = (sx / n / 64 - .5) * 8; trx = (sy / n / 48 - .5) * 6; tsc = n > 450 ? 1.3 : 1.05; } else tsc = 1;
-          }
-          prev = new Uint8ClampedArray(cur);
-        }
-      }, 60);
-    }).catch(() => {});
-
-    async function ask(q) {
-      if (!q.trim()) return; add(q, 1);
-      if (!key) { md.style.display = 'block'; return; }
-      st.innerText = "Đang xử lý..."; col = '#ffaa00';
-      const sys = `Bạn là F.R.I.D.A.Y., trả lời tiếng Việt ngắn gọn, gọi người dùng là "ngài". Chỉ trả về JSON: {"reply":"câu trả lời","action":"youtube|google|maps|zalo|call|combat|normal|none","target":"từ khóa hoặc số"}`;
-      try {
-        let r = await fetch(`https://googleapis.com{key}`, {
-          method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({contents: [{parts: [{text: sys + "\nLệnh: " + q}]}]})
-        });
-        if (!r.ok) {
-          r = await fetch(`https://googleapis.com{key}`, {
-            method: 'POST', headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({contents: [{parts: [{text: sys + "\nLệnh: " + q}]}]})
-          });
-        }
-        const d = await r.json(); if (d.error) throw new Error(d.error.message);
-        const raw = d.candidates.at(0).content.parts.at(0).text;
-        const o = JSON.parse(raw.match(/\{[\s\S]*\}/).at(0));
-        col = o.action === 'combat' ? '#ff3366' : '#00f3ff'; st.innerText = "Hoàn tất"; speak(o.reply);
-        setTimeout(() => {
-          const t = encodeURIComponent(o.target || '');
-          if (o.action === 'youtube') open(`https://youtube.com{t}`, '_blank');
-          if (o.action === 'google') open(`https://google.com{t}`, '_blank');
-          if (o.action === 'maps') open(`https://google.com{t}`, '_blank');
-          if (o.action === 'zalo') location.href = 'https://zalo.me';
-          if (o.action === 'call') location.href = `tel:${o.target}`;
-          if (o.action === 'combat') { col = '#ff3366'; tsc = 1.3; }
-          if (o.action === 'normal') { col = '#00f3ff'; tsc = 1.0; }
-        }, 800);
-      } catch (e) { col = '#ff3366'; st.innerText = "Lỗi: " + e.message; speak("Lỗi kết nối thưa ngài."); }
-    }
-
-    document.getElementById('send').onclick = () => { const i = document.getElementById('cmd'); ask(i.value); i.value = ''; };
-    document.getElementById('cmd').onkeydown = e => { if (e.key === 'Enter') document.getElementById('send').click(); };
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    document.getElementById('mic').onclick = () => {
-      if (!SR) return speak("Ngài hãy nhập lệnh bên dưới.");
+    document.getElementById('send').onclick=()=>{const i=document.getElementById('cmd');ask(i.value);i.value=''};
+    document.getElementById('cmd').onkeydown=e=>{if(e.key==='Enter')document.getElementById('send').click()};
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    document.getElementById('mic').onclick=()=>{if(!SR)return sp("Ngài hãy nhập lệnh bên dưới.");const r=new SR();r.lang='vi-VN';st.innerText="Đang nghe...";r.onresult=e=>ask(e.results.at(0).at(0).transcript);r.onerror=()=>st.innerText="Thử lại giọng nói";r.start()};
+  </script>
+</body>
+</html>
+ 
 
